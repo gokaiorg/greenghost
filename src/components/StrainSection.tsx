@@ -8,11 +8,11 @@ import MiniSlider from "@/components/MiniSlider";
 import BagAddButton from "@/components/BagAddButton";
 
 const featuredStrainNames = [
-  "Tropical Sunrise",
+  "End Game",
   "Mango Sticky Rice",
   "Super Boof",
   "Biscotti OG",
-  "Super Lemon Haze",
+  "Lemon Haze",
   "LA Banana",
 ];
 
