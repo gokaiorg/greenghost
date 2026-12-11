@@ -63,16 +63,27 @@ async function getAllFromCollection<T extends FirebaseFirestore.DocumentData>(co
   }
 }
 
+const getAllPages = cache(async (): Promise<PageData[]> => {
+  return getAllFromCollection<PageData>("pages");
+});
+
 export const getPagesData = cache(
   async (pageTitle: string): Promise<PageData | null> => {
     try {
-      // The doc ID in Firestore is a slugified version of title_en
+      // First try exact doc ID lookup (slugified title_en)
       const docId = pageTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       const doc = await db.collection("pages").doc(docId).get();
       if (doc.exists) {
         return doc.data() as PageData;
       }
-      return null;
+
+      // Fallback to prefix match on title_en (matching legacy BigQuery LIKE 'pageTitle%' behavior)
+      const lowerTitle = pageTitle.toLowerCase();
+      const allPages = await getAllPages();
+      const match = allPages.find((p) =>
+        String(p.title_en || "").toLowerCase().startsWith(lowerTitle),
+      );
+      return match || null;
     } catch (error) {
       return null;
     }
