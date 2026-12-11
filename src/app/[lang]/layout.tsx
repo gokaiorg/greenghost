@@ -1,6 +1,7 @@
 import type { Viewport } from "next";
 export const revalidate = 86400;
-import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -149,10 +150,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const pressStart2P = Press_Start_2P({
+const pressStart2P = localFont({
+  src: "../../../public/fonts/PressStart2P-Regular.ttf",
   variable: "--font-pixel",
-  subsets: ["latin"],
-  weight: "400",
+  display: "swap",
+});
+
+const cubicFont = localFont({
+  src: "../../../public/fonts/cubicfive12.woff2",
+  variable: "--font-cubic",
+  display: "swap",
 });
 
 // [DELETE] Silkscreen definition
@@ -215,7 +222,7 @@ export default async function RootLayout({
             font-family: var(--font-pixel), monospace;
           }
           h1, h2, .font-cubic {
-            font-family: var(--font-pixel), monospace; 
+            font-family: var(--font-cubic), var(--font-pixel), monospace; 
             text-transform: uppercase;
             font-weight: 700;
           }
@@ -225,7 +232,7 @@ export default async function RootLayout({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pressStart2P.variable} antialiased bg-black text-white min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pressStart2P.variable} ${cubicFont.variable} antialiased bg-black text-white min-h-screen flex flex-col`}
       >
         <GoogleTagManager />
         <GoogleAnalytics />

@@ -85,16 +85,19 @@ export default async function Home({
   const pageData = await getPagesData("Green Ghost");
 
   // Use correct localized fields matching the language
-  const bannerSubtitle = selectLocalizedField<string>(
-    pageData as unknown as Record<string, unknown>,
-    "subtitle",
-    lang,
-  );
-  const bannerDescription = selectLocalizedField<string>(
-    pageData as unknown as Record<string, unknown>,
-    "description",
-    lang,
-  );
+  const bannerSubtitle =
+    selectLocalizedField<string>(
+      pageData as unknown as Record<string, unknown>,
+      "subtitle",
+      lang,
+    ) || "Best Degen Weed Shop and Delivery";
+  const bannerDescription =
+    selectLocalizedField<string>(
+      pageData as unknown as Record<string, unknown>,
+      "description",
+      lang,
+    ) ||
+    "Discover Thailand's top-rated cannabis dispensary offering premium quality weed hand-picked from the finest local growers. Green Ghost delivers exceptional strains, edibles, concentrates, and accessories across Phuket, Bangkok, and nationwide. Experience fast, reliable weed delivery with expert service, competitive prices, and organic products. From Rawai to Karon, we're your trusted source for authentic Thai cannabis. Also serving premium CBD products in France!";
 
   return (
     <>
